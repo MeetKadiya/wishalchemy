@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WishAlchemy
 
-## Getting Started
+Transform feelings into magic. **Don't just wish. Create magic.**
 
-First, run the development server:
+Proposed domain: `https://wishalchemy.pages.dev`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+WishAlchemy is a magical digital wishing website marketplace built with **Next.js (App Router)**, **React 19**, **TypeScript (strict)**, **Tailwind CSS v4**, **Three.js / React Three Fiber / Drei / GSAP**, **PostgreSQL + Prisma ORM** (compatible with Supabase Free), **Auth.js**, **Razorpay** (INR), **Stripe/PayPal-ready payment abstraction** (USD), **Cloudinary** signed uploads, and **Resend**.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **20 unique interactive 3D wishing templates** across Birthday, Love, Proposal, Apology, Christmas, New Year, Diwali, Valentine's Day, Anniversary, Friendship, Thank You, Congratulations, and I Miss You.
+- **Configuration-driven 3D engine** with adaptive quality (`auto` / `low` / `medium` / `high`), tab-visibility pausing, WebGL fallback, procedural music-box Web Audio synth, and dynamic 3D photo frames.
+- **Personalization editor** with live 3D preview, Undo/Redo stack, drag-and-drop validated photo uploads, reordering, accent swatches, music picker, mobile viewport toggle, and draft saving.
+- **Server-enforced regional pricing** in integer minor currency units:
+  - India (INR): Standard ₹50 (`5000` paise), Premium ₹75 (`7500` paise), Cinematic ₹100 (`10000` paise).
+  - International (USD): Standard $5 (`500` cents), Premium $8 (`800` cents), Cinematic $10 (`1000` cents).
+- **Secure publishing & recipient experience** with high-entropy `/w/[publicId]` routes, QR code generation (`/api/w/[publicId]/qr`), `noindex` privacy defaults, optional password protection, scheduled reveals, and expiration handling.
+- **Customer & Admin dashboards** backed by PostgreSQL + Prisma with audit logging, coupons, receipts, and configurable hosting policies.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Setup
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+2. Copy `.env.example` to `.env` and fill in your credentials (`DATABASE_URL`, `AUTH_SECRET`, Razorpay/Stripe sandbox keys, Cloudinary, Resend).
+3. Generate Prisma client, push schema, and seed the 20 templates:
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   npx tsx prisma/seed.ts
+   ```
+4. Run development server:
+   ```bash
+   npm run dev
+   ```
+5. Run automated tests, lint, typecheck, and production build:
+   ```bash
+   npx vitest run
+   npm run lint
+   npx tsc --noEmit
+   npm run build
+   ```

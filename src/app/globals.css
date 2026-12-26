@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffaf0;
+  --foreground: #26232b;
+  --wa-cream: #fffaf0;
+  --wa-blush: #fff5f8;
+  --wa-yellow: #ffe58a;
+  --wa-pink: #ffb8d1;
+  --wa-lavender: #c9b8ff;
+  --wa-mint: #b8f3d4;
+  --wa-sky: #addfff;
+  --wa-peach: #ffd0ad;
+  --wa-coral: #ff887a;
+  --wa-ink: #26232b;
+  --wa-white: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-fredoka), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--wa-cream);
+  color: var(--wa-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-fredoka), system-ui, sans-serif;
+}
+
+.font-hand {
+  font-family: var(--font-caveat), cursive;
+}
+
+.comic-surface {
+  border: 2.5px solid #26232b;
+  box-shadow: 5px 5px 0 #26232b;
+}
+
+.comic-surface-sm {
+  border: 2px solid #26232b;
+  box-shadow: 3px 3px 0 #26232b;
+}
+
+.comic-btn {
+  border: 2.5px solid #26232b;
+  box-shadow: 4px 4px 0 #26232b;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.comic-btn:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 6px 0 #26232b;
+}
+
+.comic-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #26232b;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(38, 35, 43, 0.14) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+@keyframes wa-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-wa-float {
+  animation: wa-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wa-float {
+    animation: none;
+  }
+}
+
+::selection {
+  background: #ffe58a;
+  color: #26232b;
 }
